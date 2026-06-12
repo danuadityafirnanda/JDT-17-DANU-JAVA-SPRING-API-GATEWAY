@@ -11,7 +11,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @Slf4j
 public class CloudGateway {
-
     @Value("${service.oauth.id}")
     private String ROUTE_OAUTH_ID;
 

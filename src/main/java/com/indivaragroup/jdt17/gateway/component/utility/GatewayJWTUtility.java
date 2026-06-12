@@ -49,7 +49,6 @@ public class GatewayJWTUtility {
      * @param userId   identifier used to look up the user
      * @param exchange current web exchange (used to build error responses)
      * @return a {@link Mono} emitting {@link UserDetails}, or an error propagated from
-     *          when not found
      */
     public Mono<UserDetails> getUserDetails(String userId, ServerWebExchange exchange) {
         return Mono.defer(() ->

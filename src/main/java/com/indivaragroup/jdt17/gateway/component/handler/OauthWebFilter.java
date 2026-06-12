@@ -86,8 +86,6 @@ public class OauthWebFilter implements WebFilter, Ordered {
             if(jwtClaimsSet != null) {
                 // Example: Extract some claims from the token to set as headers
                 String userId = (String) jwtClaimsSet.getClaim("user_id");
-                String userParentId = (String) jwtClaimsSet.getClaim("user_parent_id");
-                String role = (String) jwtClaimsSet.getClaim("role_id");
 
                 builder.header(HEADER_NAME_USER_ID, userId);
 

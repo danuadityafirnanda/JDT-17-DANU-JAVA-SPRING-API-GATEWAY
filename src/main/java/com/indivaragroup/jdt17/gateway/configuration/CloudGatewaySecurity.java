@@ -24,8 +24,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.security.web.server.context.WebSessionServerSecurityContextRepository;
 import org.springframework.security.web.server.util.matcher.ServerWebExchangeMatchers;
-import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.reactive.CorsWebFilter;
 import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
@@ -47,7 +45,6 @@ public class CloudGatewaySecurity {
     private final MessageSource messageSource;
     private final Set<String> permittedPath;
 
-
     @Bean
     CorsWebFilter corsWebFilter() {
         var corsConfig = new CorsConfiguration();
@@ -66,17 +63,13 @@ public class CloudGatewaySecurity {
     }
 
     @Bean
-    public RestClient.Builder restClientBuilder() {
-        return RestClient.builder(new RestTemplate());
-    }
-
-
-    @Bean
     @Order(0)
     SecurityWebFilterChain publicChain(ServerHttpSecurity http) {
         return http
                 .securityMatcher(ServerWebExchangeMatchers.pathMatchers(
                         "/api/v1/oauth/login",
+                        "/api/v1/oauth/register",
+                        "/api/v1/oauth/profile",
                         "/api/v1/oauth/logout",
                         "/",
                         "/_next/**",
@@ -104,6 +97,8 @@ public class CloudGatewaySecurity {
                         .pathMatchers(HttpMethod.GET,"/sockjs/**").permitAll()
                         .pathMatchers(HttpMethod.GET,"/ws/**").permitAll()
                         .pathMatchers(HttpMethod.POST, "/api/v1/oauth/login").permitAll()
+                        .pathMatchers(HttpMethod.POST, "/api/v1/oauth/register").permitAll()
+                        .pathMatchers(HttpMethod.GET, "/api/v1/oauth/profile").authenticated()
                         .anyExchange().authenticated()
                 )
                 .addFilterAt(new LocalWebFilter(), SecurityWebFiltersOrder.AUTHENTICATION)

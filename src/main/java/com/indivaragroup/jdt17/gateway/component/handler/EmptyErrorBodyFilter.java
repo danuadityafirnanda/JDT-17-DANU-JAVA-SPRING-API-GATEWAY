@@ -238,6 +238,7 @@ public class EmptyErrorBodyFilter implements GlobalFilter, Ordered {
                         return super.setComplete();
                     }
                 };
+
         return chain.filter(exchange.mutate().response(serverHttpResponseDecorator).build())
                 .doOnSuccess(v -> {
                     HttpStatusCode statusCode = serverHttpResponseDecorator.getStatusCode();
@@ -292,6 +293,4 @@ public class EmptyErrorBodyFilter implements GlobalFilter, Ordered {
 
         return contentLength <= 0;
     }
-
-
 }
